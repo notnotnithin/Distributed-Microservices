@@ -23,7 +23,7 @@ So how does Order service know **when to stop** calling the Product service and 
 
 ## 2. States of a Circuit Breaker
 
-![Diagram](diagrams/09_Circuit_Breaker_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/09_Circuit_Breaker_Notes-01.png)
 
 | State | Behaviour |
 |---|---|
@@ -125,7 +125,7 @@ resilience4j.circuitbreaker.instances.productService.ignore-exceptions=java.lang
 
 ## 4. How it works internally
 
-![Diagram](diagrams/09_Circuit_Breaker_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/09_Circuit_Breaker_Notes-02.png)
 
 The AOP proxy **intercepts the call and passes it to `CircuitBreakerStateMachine.java`**, which has the complete logic of changing one state to another whenever there is a failure. A sample method from the framework class:
 

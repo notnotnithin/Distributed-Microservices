@@ -20,7 +20,7 @@ So now the questions: **when** to retry and **how** to retry?
 
 ## 2. When to retry?
 
-![Diagram](diagrams/08_Retry_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/08_Retry_Notes-01.png)
 
 - **Do not retry on permanent failures**, e.g. 4xx errors. 4xx are validation errors, meaning there is an issue with the input request, so even if you retry with the same request it will fail again with the same validation error.
 - **Do not retry if the operation is non-idempotent.** Idempotency makes sure that if a request is retried multiple times, **duplicate processing does not happen**. For example, if a payment call timed out but the endpoint is not idempotent, retrying could charge the user twice. (Idempotency and how to design such APIs is covered in the HLD notes.)
@@ -45,7 +45,7 @@ So now the questions: **when** to retry and **how** to retry?
 
 ## 3. How to retry? Types of retry
 
-![Diagram](diagrams/08_Retry_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/08_Retry_Notes-02.png)
 
 ### 3.1 Fixed interval
 

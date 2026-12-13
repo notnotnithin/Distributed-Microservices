@@ -15,7 +15,7 @@ Two Spring Boot services (created from Spring Initializr with the **Spring Web**
 | `OrderService` | `server.port=8081` |
 | `ProductService` | `server.port=8082` |
 
-![Diagram](diagrams/01_RestTemplate_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/01_RestTemplate_Notes-01.png)
 
 `OrderService` has to call `ProductService`. How can two services talk to each other?
 
@@ -85,11 +85,11 @@ Keep-alive: timeout=5, max=50
 
 **Flow when keep-alive is set:** the 3 way handshake (SYN, SYN-ACK, ACK) happens once, then **many HTTP requests use the same TCP connection**, and finally the 4 way termination (FIN, ACK, FIN, ACK) closes it. Either the client or the server can start the close.
 
-![Diagram](diagrams/01_RestTemplate_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/01_RestTemplate_Notes-02.png)
 
 **Flow when `Connection: close` is set:** handshake, one request, one response, termination, and the whole thing again for the next request.
 
-![Diagram](diagrams/01_RestTemplate_Notes-03.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/01_RestTemplate_Notes-03.png)
 
 ## 3. Calling a REST endpoint with plain Java
 
@@ -262,7 +262,7 @@ The `ProductService` stays the same. Calling `GET localhost:8081/orders/1` retur
 
 ### What happens internally when `getForObject` is invoked
 
-![Diagram](diagrams/01_RestTemplate_Notes-04.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/01_RestTemplate_Notes-04.png)
 
 1. `createRequest()` is called on the `ClientHttpRequestFactory` (the default implementation is `SimpleClientHttpRequestFactory`).
 2. It creates the `HttpURLConnection` object, sets the request method and the connect and read timeouts, wraps it in a `SimpleClientHttpRequest` object and returns it.

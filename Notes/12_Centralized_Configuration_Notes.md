@@ -43,7 +43,7 @@ If the config is kept inside the microservice resources (`application.properties
 
 ## 2. Solution: Centralized Configuration with Spring Cloud Config
 
-![Diagram](diagrams/12_Centralized_Configuration_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/12_Centralized_Configuration_Notes-01.png)
 
 ### Setup step 1: a Git repository with only the config files
 
@@ -61,7 +61,7 @@ If the config is kept inside the microservice resources (`application.properties
 
 **Precedence** (when the same key is in more than one file; the first one wins):
 
-![Diagram](diagrams/12_Centralized_Configuration_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/12_Centralized_Configuration_Notes-02.png)
 
 1. `{application name}-{profile}.properties` (highest)
 2. `application-{profile}.properties`

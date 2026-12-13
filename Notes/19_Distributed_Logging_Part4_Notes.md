@@ -91,7 +91,7 @@ This is done to avoid **LOG POLLUTION**. How?
 - But nowadays, because of `ThreadPoolExecutor`, the **same thread can be re-used for multiple requests.**
 - So if the thread's MDC is not cleared for Request-A, and the same thread picks up another request Request-B, then within Request-B it can **see the previous request's data (Request-A's)**, which causes log pollution.
 
-![Diagram](diagrams/19_Distributed_Logging_Part4_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/19_Distributed_Logging_Part4_Notes-01.png)
 
 Example: Request-A completed and Thread T1 is put back again in the thread pool, but its MDC is not cleared. The next request on T1 logs with A's `payment_id`, which is wrong and dangerous when you debug.
 
@@ -187,7 +187,7 @@ public class MdcTaskDecorator implements TaskDecorator {
 }
 ```
 
-![Diagram](diagrams/19_Distributed_Logging_Part4_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/19_Distributed_Logging_Part4_Notes-02.png)
 
 - `decorate()` is called **on the parent thread**, so `MDC.getCopyOfContextMap()` reads the parent's MDC.
 - The returned wrapper **runs on the child thread**: it first sets that map into the child's MDC, runs the real task, and in `finally` clears the child's MDC (so the pool thread is not polluted).
@@ -274,7 +274,7 @@ The filter reads `X-Correlation-Id` from the request (so a caller can pass its o
 
 Now one question might come to your mind: both Trace-ID and Correlation-ID are unique for the request. **Can they be the same?** The answer is **YES**, and that is what many big tech companies do.
 
-![Diagram](diagrams/19_Distributed_Logging_Part4_Notes-03.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/19_Distributed_Logging_Part4_Notes-03.png)
 
 If we recall from the distributed tracing topic, it makes use of `ServerHttpObservationFilter`, and the interesting part is that **this filter also adds the `traceId` in the MDC.** So this unique trace id will also get appended with every log event.
 

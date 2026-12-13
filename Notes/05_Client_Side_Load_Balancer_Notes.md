@@ -13,7 +13,7 @@ Prerequisite: [04 Service Discovery](04_Service_Discovery_Notes.md).
 - It helps in **distributing traffic to multiple instances** of a server.
 - It helps in preventing a single server from being **overloaded** with huge traffic.
 
-![Diagram](diagrams/05_Client_Side_Load_Balancer_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/05_Client_Side_Load_Balancer_Notes-01.png)
 
 **Types**
 
@@ -128,7 +128,7 @@ product.service.baseurl=http://product-service
 
 Notice `http://product-service`: no host or port, just the **service id**, which the load balancer resolves to a real instance.
 
-![Diagram](diagrams/05_Client_Side_Load_Balancer_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/05_Client_Side_Load_Balancer_Notes-02.png)
 
 ## 4. Algorithms
 

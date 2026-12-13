@@ -14,7 +14,7 @@ To apply authentication, rate limiting, resilience etc. in the API Gateway we ne
 
 A filter can **intercept and modify the HTTP request and response as they pass through the gateway.**
 
-![Diagram](diagrams/11_API_Gateway_Part2_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/11_API_Gateway_Part2_Notes-02.png)
 
 | Type | Applies to | Good examples |
 |---|---|---|
@@ -40,7 +40,7 @@ spring.cloud.gateway.routes[1].predicates[0]=Path=/orders/**
 
 ### The full flow of one request
 
-![Diagram](diagrams/11_API_Gateway_Part2_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/11_API_Gateway_Part2_Notes-01.png)
 
 1. The client request reaches the `DispatcherHandler`.
 2. The route mapping handler finds the route whose **predicates** match.

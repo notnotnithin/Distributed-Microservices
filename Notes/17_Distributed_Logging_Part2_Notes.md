@@ -73,7 +73,7 @@ The logs were printed on the console properly. But the appender decides where th
 </configuration>
 ```
 
-![Diagram](diagrams/17_Distributed_Logging_Part2_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/17_Distributed_Logging_Part2_Notes-02.png)
 
 **Encoder:** decides the **format** of the log. Without an encoder the appender does not know the log formatting and it will not work. Pattern letters: `%d` = date, `%level` (or `%-5level`) = log statement level (INFO, WARN etc.), `%logger` = logger name, `%msg` = log message, `%n` = new line.
 
@@ -136,7 +136,7 @@ I have not defined any configuration for the logger with `name="com.concepts.Pay
 - This logger has the `CONSOLE` appender, so when a log is accepted, its appender executes and prints the log on the console.
 - `additivity="true"` means it **propagates upwards and runs the appenders of the parents (till ROOT)**. The ROOT logger also has a `ConsoleAppender`, so that executes too and prints the log again.
 
-![Diagram](diagrams/17_Distributed_Logging_Part2_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/17_Distributed_Logging_Part2_Notes-01.png)
 
 **Making `additivity="false"`:**
 

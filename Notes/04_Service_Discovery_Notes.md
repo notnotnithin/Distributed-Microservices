@@ -12,7 +12,7 @@ In microservices, service (component) instances are **created and deleted dynami
 
 In the earlier examples ([01](01_RestTemplate_Notes.md), [02](02_RestClient_Notes.md), [03](03_FeignClient_Notes.md)) Order Service hardcodes the URL of Product Service (`http://localhost:8082`). That is fine while Product Service has only 1 instance. With **multiple instances** (and instances that can be removed at any time) the problems are:
 
-![Diagram](diagrams/04_Service_Discovery_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/04_Service_Discovery_Notes-01.png)
 
 - **Single point of failure:** if the hardcoded instance goes down, Order Service cannot talk to any other instance.
 - **No load balancing:** only one instance of Product Service gets overburdened while the others stay idle.
@@ -25,7 +25,7 @@ In the earlier examples ([01](01_RestTemplate_Notes.md), [02](02_RestClient_Note
 
 ## 2. Eureka Server and Eureka Client
 
-![Diagram](diagrams/04_Service_Discovery_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/04_Service_Discovery_Notes-02.png)
 
 **Eureka Server** acts like a **phone book**. It has all the instance info of all the registered clients: service name, instance id, IP, port number, health status etc.
 
@@ -224,7 +224,7 @@ public interface ProductClient {
 
 ### Q1. How does Eureka know a client is UP or DOWN?
 
-![Diagram](diagrams/04_Service_Discovery_Notes-03.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/04_Service_Discovery_Notes-03.png)
 
 **Through the client's de-registration request.** When a client application is shut down gracefully, the Eureka client sends a de-registration request to the Eureka Server and the server marks the client status as DOWN (you can see it in both the client and the server logs).
 
@@ -288,7 +288,7 @@ Only **in memory**: a `Map<String, Lease<InstanceInfo>>`.
 
 Yes, a **single Eureka Server is a single point of failure**. Usually a **3 node cluster** is used.
 
-![Diagram](diagrams/04_Service_Discovery_Notes-04.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/04_Service_Discovery_Notes-04.png)
 
 Say we have 3 Eureka Servers on different machines or containers: `eureka-1` at port 8761, `eureka-2` at 8762, `eureka-3` at 8763. Now **each server is a client too**, as they have to register themselves, fetch the registry and replicate changes.
 

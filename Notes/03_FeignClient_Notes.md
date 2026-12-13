@@ -113,7 +113,7 @@ public class OrderserviceApplication {
 
 ## 4. How do declarative HTTP calls work?
 
-![Diagram](diagrams/03_FeignClient_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/03_FeignClient_Notes-01.png)
 
 - At start-up Spring scans the `@FeignClient` interfaces and creates a **proxy object** for each. For every interface method it prepares a **`MethodHandler`** holding the parsed information (HTTP method, URL, path variables, headers, body).
 - When you call `productClient.getProductById(id)` you are really calling the proxy. The `MethodHandler.invoke()` knows how to **create the HTTP request object from this info and make the HTTP call**.
@@ -322,7 +322,7 @@ The default `Retryer.Default`:
 - Wait time **doubles with each retry**.
 - But max wait time is **1 second**.
 
-![Diagram](diagrams/03_FeignClient_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/03_FeignClient_Notes-02.png)
 
 (That is `Default()` calling `this(100, SECONDS.toMillis(1), 5)`: period, maxPeriod, maxAttempts.)
 

@@ -32,7 +32,7 @@ public class PaymentController {
 
 That's it. But how? What exactly happened?
 
-![Diagram](diagrams/16_Distributed_Logging_Part1_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/16_Distributed_Logging_Part1_Notes-01.png)
 
 ## 2. The dependency
 
@@ -175,7 +175,7 @@ Now the console shows error, warn, info **and debug**, but still not trace (debu
 
 ### Logger parent and children: the hierarchy
 
-![Diagram](diagrams/16_Distributed_Logging_Part1_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/16_Distributed_Logging_Part1_Notes-02.png)
 
 The logging framework internally maintains a **hierarchy of Logger objects**. For the logger name `com.concepts.PaymentController`:
 

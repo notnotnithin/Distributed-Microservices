@@ -19,7 +19,7 @@ It provides a **single entry point to access all microservices.** And this singl
 7. **Monitoring and logging.**
 8. Etc.
 
-![Diagram](diagrams/10_API_Gateway_Part1_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/10_API_Gateway_Part1_Notes-01.png)
 
 **In simple words:** the gateway is the reception desk of a big office. Visitors (clients) do not need to know which floor or room each team sits in. They tell the desk what they want and the desk routes them, checks their ID, and limits how many come in at a time.
 
@@ -184,7 +184,7 @@ eureka.client.service-url.defaultZone=http://localhost:8761/eureka
 
 `lb://product-service` means: "do not use a fixed host, ask the load balancer for an instance of `product-service`".
 
-![Diagram](diagrams/10_API_Gateway_Part1_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/10_API_Gateway_Part1_Notes-02.png)
 
 ## 4. From the GitLab repo
 

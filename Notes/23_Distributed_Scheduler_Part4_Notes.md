@@ -18,7 +18,7 @@ Microservice instance 1 and instance 2 **both** run the same job at 1 AM every d
 
 Duplicate execution of the same job, if not handled properly, causes real damage: sending money multiple times, sending notifications multiple times, and so on.
 
-![Diagram](diagrams/23_Distributed_Scheduler_Part4_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/23_Distributed_Scheduler_Part4_Notes-01.png)
 
 ## 2. Solution 1: pessimistic lock (`FOR UPDATE`)
 
@@ -201,7 +201,7 @@ return new JdbcTemplateLockProvider(
 
 ### 4.4 Walkthrough (job config: name `myJob`, `lockAtMostFor=8m`, `lockAtLeastFor=4m`, `fixedRate=5m`)
 
-![Diagram](diagrams/23_Distributed_Scheduler_Part4_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/23_Distributed_Scheduler_Part4_Notes-02.png)
 
 **Step 1 – startup (8:55).** `@EnableScheduling` registers the proxy job in each pod's delayed queue. The `shedlock` table is empty.
 

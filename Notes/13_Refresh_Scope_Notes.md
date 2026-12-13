@@ -210,7 +210,7 @@ management.endpoints.web.exposure.include=health,refresh
 
 ### Test
 
-![Diagram](diagrams/13_Refresh_Scope_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/13_Refresh_Scope_Notes-01.png)
 
 1. Start the Config Server and the Order Microservice.
 2. Update the property in CentralConfigs (Git).

@@ -115,7 +115,7 @@ Persistence context scope:
 | HTTP request, `spring.jpa.open-in-view=false` | `@Transactional` |
 | Scheduler / background job (no HTTP request) | `@Transactional` (the only option) |
 
-![Diagram](diagrams/22_Distributed_Scheduler_Part3_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/22_Distributed_Scheduler_Part3_Notes-01.png)
 
 **Solution: `@Transactional` per batch.** Move the batch work into a separate service bean (a self call inside the same class would bypass the Spring proxy and ignore `@Transactional`).
 
@@ -219,7 +219,7 @@ public void expireSubscriptions() {
 }
 ```
 
-![Diagram](diagrams/22_Distributed_Scheduler_Part3_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/22_Distributed_Scheduler_Part3_Notes-02.png)
 
 (Watch out: if `processBatch` catches its own batch failure and still returns `true`, a database that is permanently failing makes the loop retry forever. Return `false`, or count consecutive failures and stop, in real code.)
 

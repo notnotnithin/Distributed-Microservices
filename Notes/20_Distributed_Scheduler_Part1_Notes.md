@@ -65,7 +65,7 @@ fixedDelay quick task (0.1s) starts at: 0.2s 0.7s 1.2s 1.7s 2.2s 2.7s 3.2s   (0.
 fixedDelay slow task  (1.0s) starts at: 0.2s 1.6s 3.0s                      (1.0 run + 0.4 delay = every 1.4)
 ```
 
-![Diagram](diagrams/20_Distributed_Scheduler_Part1_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/20_Distributed_Scheduler_Part1_Notes-01.png)
 
 | | `scheduleAtFixedRate` | `scheduleWithFixedDelay` |
 |---|---|---|
@@ -79,7 +79,7 @@ fixedDelay slow task  (1.0s) starts at: 0.2s 1.6s 3.0s                      (1.0
 
 When we did `new ScheduledThreadPoolExecutor(3)`, we created a scheduled thread pool with **3 worker threads**. When we call `executor.schedule(task, 5, SECONDS)`:
 
-![Diagram](diagrams/20_Distributed_Scheduler_Part1_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/20_Distributed_Scheduler_Part1_Notes-02.png)
 
 Internally it creates a **`ScheduledFutureTask`** (which has the Runnable task and the delay / trigger time information) and **inserts it into the `DelayedWorkQueue`**: a priority queue (heap) ordered by trigger time, so the **head is always the task due first**.
 
@@ -222,7 +222,7 @@ So **all 3 unnecessarily go into timed waiting**, and the OS has to maintain a t
 
 Very basic idea: **only 1 thread goes into TIMED_WAITING, the others just go into waiting (indefinitely).** There is **no specific leader thread or follower thread**, it is all managed through **just 1 variable**: `leader`.
 
-![Diagram](diagrams/20_Distributed_Scheduler_Part1_Notes-03.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/20_Distributed_Scheduler_Part1_Notes-03.png)
 
 Steps 1 and 2 are unchanged (empty queue, all waiting; the first task wakes only 1 thread), and in step 3 **Possibility 1 is unchanged** (the task is ready, take it). **Possibility 2 is where the `leader` variable is used**, because at this point the thread will go into the TIMED_WAIT state and we must make sure **only 1 thread** does, not more:
 

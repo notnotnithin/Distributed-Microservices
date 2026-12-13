@@ -16,7 +16,7 @@ Previous: [17 Part 2 (appenders)](17_Distributed_Logging_Part2_Notes.md).
 
 That is why **logging in async** is recommended for components taking heavy traffic.
 
-![Diagram](diagrams/18_Distributed_Logging_Part3_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/18_Distributed_Logging_Part3_Notes-01.png)
 
 Async is of 2 types:
 
@@ -36,7 +36,7 @@ Async is of 2 types:
 
 ## 2. AsyncAppender in detail
 
-![Diagram](diagrams/18_Distributed_Logging_Part3_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/18_Distributed_Logging_Part3_Notes-02.png)
 
 Notice:
 
@@ -124,7 +124,7 @@ That is where **filters in appenders** come in handy:
 </logger>
 ```
 
-![Diagram](diagrams/18_Distributed_Logging_Part3_Notes-03.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/18_Distributed_Logging_Part3_Notes-03.png)
 
 - The `ASYNC` appender's `LevelFilter` **denies ERROR** (so ERROR never enters the async queue), everything else is `NEUTRAL` (continue).
 - `FILE_CRITICAL` is a plain **synchronous** appender with a `ThresholdFilter(ERROR)`: it **drops everything below ERROR**, so it only keeps errors, written immediately.

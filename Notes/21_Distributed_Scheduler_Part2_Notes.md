@@ -8,7 +8,7 @@ Source: https://drive.google.com/file/d/1skz-q6DSH7_UCpaJ5gcuJR7aznGNOOkJ/view?u
 
 Prerequisite: [20 Part 1](20_Distributed_Scheduler_Part1_Notes.md). Spring Boot does no magic: internally it just uses Java's `ScheduledThreadPoolExecutor`. In other words, **`@Scheduled` is just a wrapper above Java's `ScheduledThreadPoolExecutor`.**
 
-![Diagram](diagrams/21_Distributed_Scheduler_Part2_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/21_Distributed_Scheduler_Part2_Notes-01.png)
 
 ## 1. Enable scheduling
 
@@ -119,7 +119,7 @@ next: 10:19 + 3 = 10:22
 
 Scenario: cron = every 10 minutes, the task starts at 10:00 and runs for **25 minutes**. Expected cron times: 10:00, 10:10, 10:20, 10:30.
 
-![Diagram](diagrams/21_Distributed_Scheduler_Part2_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/21_Distributed_Scheduler_Part2_Notes-02.png)
 
 What actually happens:
 

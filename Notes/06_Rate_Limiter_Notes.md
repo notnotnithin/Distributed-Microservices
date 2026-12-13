@@ -16,7 +16,7 @@ In microservices, different services communicate **over the network**, and it is
 
 Say, because of buggy code or an infrastructure issue, the **Product** service becomes too slow and takes 60 seconds to respond. If proper fault tolerance is not applied:
 
-![Diagram](diagrams/06_Rate_Limiter_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/06_Rate_Limiter_Notes-01.png)
 
 - A call from Order service hangs for 60 seconds, so **a thread is blocked** for that period.
 - If a sudden burst of requests comes from Order to Product, **all threads get blocked** (waiting for the response).
@@ -82,7 +82,7 @@ count = requests in current fixed window + (percent overlap) x requests in previ
 - A **re-filler** adds tokens to the bucket at a regular time interval. If the bucket is full, the extra token **overflows** and is dropped.
 - **Disadvantage:** a **quick burst** is possible if the token capacity is not set properly. If the system stays idle, tokens keep accumulating, and when a sudden burst comes it is allowed because the tokens are present.
 
-![Diagram](diagrams/06_Rate_Limiter_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/06_Rate_Limiter_Notes-02.png)
 
 #### 6. Leaky Bucket
 

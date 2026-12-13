@@ -13,7 +13,7 @@ This is where we ended in [13 @RefreshScope](13_Refresh_Scope_Notes.md): do I ha
 
 ## 1. First: an event inside one application
 
-![Diagram](diagrams/14_Cloud_Bus_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/14_Cloud_Bus_Notes-01.png)
 
 **The event class**
 
@@ -98,7 +98,7 @@ public class EventController {
 
 ## 2. What is Spring Cloud Bus?
 
-![Diagram](diagrams/14_Cloud_Bus_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/14_Cloud_Bus_Notes-02.png)
 
 Spring Cloud Bus **abstracts all the details of the message broker**:
 
@@ -255,7 +255,7 @@ Start the publisher and the listener, hit `GET localhost:8081/publish?message=he
 
 Prerequisites: [12 Centralized Configuration](12_Centralized_Configuration_Notes.md) and [13 RefreshScope](13_Refresh_Scope_Notes.md).
 
-![Diagram](diagrams/14_Cloud_Bus_Notes-03.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/14_Cloud_Bus_Notes-03.png)
 
 **Without Spring Cloud Bus:** call `/actuator/refresh` on the Config Server and then on every microservice.
 

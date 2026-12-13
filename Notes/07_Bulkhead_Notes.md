@@ -37,7 +37,7 @@ What if there is a sudden spike in API 2 traffic and more and more calls go to P
 - If the limit is reached, further calls are **rejected immediately or blocked for a specific wait time**.
 - It limits the concurrent calls via a **Semaphore lock** (see the Semaphore section of 32 Locks and Condition (Java notes)).
 
-![Diagram](diagrams/07_Bulkhead_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/07_Bulkhead_Notes-01.png)
 
 **pom.xml**
 
@@ -134,7 +134,7 @@ resilience4j.bulkhead.instances.productService.maxWaitDuration=1m     # Wait 1 m
 - Assign a **dedicated thread pool for each service**.
 - **Only that pool is used** to call the downstream. (How thread pools and `ThreadPoolExecutor` work: 34 Thread Pools (Java notes).)
 
-![Diagram](diagrams/07_Bulkhead_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/07_Bulkhead_Notes-02.png)
 
 ```java
 @Component

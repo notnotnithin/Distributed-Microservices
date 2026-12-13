@@ -42,7 +42,7 @@ To achieve this, Distributed Tracing creates a **TRACE_ID and SPAN_ID**:
 - **Trace ID:** connects the request across microservices with **1 unique ID**.
 - **Span ID:** each service has its own unique Span ID, representing the **individual parts of the work done inside each service.**
 
-![Diagram](diagrams/15_Distributed_Tracing_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/15_Distributed_Tracing_Notes-01.png)
 
 | Service | Span_Id | Parent_Span_Id | Trace_Id |
 |---|---|---|---|
@@ -70,7 +70,7 @@ Even though these are separate logs from separate services, they can be combined
 
 ## 2. How does it work?
 
-![Diagram](diagrams/15_Distributed_Tracing_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/15_Distributed_Tracing_Notes-02.png)
 
 **Old / legacy flow:**
 
@@ -218,7 +218,7 @@ public class AppConfig {
 }
 ```
 
-![Diagram](diagrams/15_Distributed_Tracing_Notes-03.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/15_Distributed_Tracing_Notes-03.png)
 
 Now during the **outgoing call**, a header like the one below gets appended, and this is how the trace id and spans propagate to the other microservices:
 

@@ -83,7 +83,7 @@ public class OrderController {
 
 **Fluent API means chaining of method calls.** Each method call **returns an object (of the next step) that exposes the next set of operations (methods)**. This uses Generics and Wildcards (10–11 Classes and Generic Classes (Java notes)).
 
-![Diagram](diagrams/02_RestClient_Notes-01.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/02_RestClient_Notes-01.png)
 
 - `restClient.get()` returns a `RequestHeadersUriSpec`.
 - `.uri(...)` returns a `RequestHeadersSpec`, which offers `accept(...)`, `header(...)` (both return the same spec) and `retrieve()`.
@@ -248,7 +248,7 @@ public class OrderController {
 
 When `ProductService` is invoked, it can see the header `X-Custom-Header: myvalue` which was added by the interceptor. The interceptor is invoked at step 2 of the flow (after the request is built, before it goes out on the network).
 
-![Diagram](diagrams/02_RestClient_Notes-02.png)
+![Diagram](https://raw.githubusercontent.com/notnotnithin/Distributed-Microservices/main/Notes/diagrams/02_RestClient_Notes-02.png)
 
 ## 7. RestTemplate vs RestClient
 
